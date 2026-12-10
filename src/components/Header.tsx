@@ -84,9 +84,15 @@ export default function Header({ t, lang, services }: { t: Dict["nav"]; lang: Lo
 
         <div className="ml-auto flex items-center gap-3 lg:ml-0">
           <LangSwitch lang={lang} pathname={pathname} />
+          <Link
+            href={`${base}/comanda`}
+            className="hidden whitespace-nowrap rounded-full bg-azure px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#0780c1] xl:block"
+          >
+            {t.order}
+          </Link>
           <a
             href={tel(phones.delivery[0])}
-            className="group hidden items-center gap-2.5 rounded-full bg-ink py-2.5 pl-3 pr-5 text-[14px] font-medium text-white transition-colors hover:bg-brand sm:flex"
+            className="group hidden whitespace-nowrap items-center gap-2.5 rounded-full bg-ink py-2.5 pl-3 pr-5 text-[14px] font-medium text-white transition-colors hover:bg-brand sm:flex"
           >
             <span className="grid size-7 place-items-center rounded-full bg-white/12 transition-transform group-hover:rotate-12">
               <Phone className="size-3.5" />
@@ -154,6 +160,10 @@ export default function Header({ t, lang, services }: { t: Dict["nav"]; lang: Lo
               </Link>
             ))}
             <div className="mt-auto flex flex-col gap-3 pt-8">
+              <Link href={`${base}/comanda`} className="flex items-center justify-between rounded-2xl bg-azure px-5 py-4 text-lg text-white">
+                {t.order}
+                <Arrow className="size-5" />
+              </Link>
               {phones.delivery.map((p) => (
                 <a key={p} href={tel(p)} className="flex items-center justify-between rounded-2xl bg-ink px-5 py-4 text-lg text-white">
                   {fmtPhone(p)}

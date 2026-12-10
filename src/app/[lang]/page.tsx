@@ -19,7 +19,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <Hero t={t.hero} stats={t.stats} clientsTitle={t.clientsTitle} lang={lang} />
       <Services t={t} lang={lang} />
       <Process t={t.process} />
-      <Delivery t={t.delivery} lang={lang} />
+      <Delivery t={t.delivery} order={t.nav.order} lang={lang} />
       <AboutTeaser t={t} lang={lang} />
       <Reviews t={t.reviews} />
       <PointsTeaser t={t} lang={lang} />

@@ -121,7 +121,7 @@ export function Process({ t, n = "02" }: { t: Dict["process"]; n?: string }) {
   );
 }
 
-export function Delivery({ t, lang }: { t: Dict["delivery"]; lang: Locale }) {
+export function Delivery({ t, order, lang }: { t: Dict["delivery"]; order: string; lang: Locale }) {
   return (
     <section className="relative overflow-hidden bg-ink-deep py-24 text-white md:py-32">
       <div className="grain pointer-events-none absolute inset-0 opacity-[.06] mix-blend-overlay" />
@@ -138,7 +138,15 @@ export function Delivery({ t, lang }: { t: Dict["delivery"]; lang: Locale }) {
             {t.text}
           </p>
 
-          <div className="reveal mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "240ms" }}>
+          <Link
+            href={`/${lang}/comanda`}
+            className="reveal group mt-9 inline-flex items-center gap-3 rounded-full bg-azure px-7 py-4 text-[16px] font-medium transition-colors hover:bg-[#0780c1]"
+          >
+            {order}
+            <Arrow className="size-4.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+
+          <div className="reveal mt-5 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "240ms" }}>
             {phones.delivery.map((p) => (
               <a
                 key={p}

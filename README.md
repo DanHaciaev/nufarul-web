@@ -10,7 +10,13 @@ npm run build && npm start
 
 ## Pages
 
-`/ro` and `/ru` each have: home, `/servicii` (overview), `/servicii/<slug>` (7 service pages with their own price tables), `/preturi` (full price list with search), `/despre`, `/contacte` (all reception points), `/regulament` (service regulation).
+`/ro` and `/ru` each have: home, `/servicii` (overview), `/servicii/<slug>` (7 service pages with their own price tables), `/preturi` (full price list with search), `/despre`, `/contacte` (all reception points), `/comanda` (online order form), `/regulament` (service regulation).
+
+## Online orders
+
+`/comanda` submits through a server action (`src/app/[lang]/comanda/actions.ts`), so the site needs a Node server, not a static export. In production orders are posted to the old site's form handler, `https://nufarul.com/thank-you.html`.
+
+Set `ORDER_ENDPOINT` to post them elsewhere. This is required before this site replaces the old one on nufarul.com, because the old handler goes away with it. In development nothing is sent unless `ORDER_ENDPOINT` is set; the order is printed to the console.
 
 ## Updating prices
 

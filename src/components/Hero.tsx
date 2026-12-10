@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Dict, Locale } from "@/content";
-import { phones, tel, clients } from "@/content/site";
-import { Arrow, Lotus, Phone } from "./Icons";
+import { clients } from "@/content/site";
+import { Arrow, Lotus } from "./Icons";
 import Counter from "./Counter";
 import { Container } from "./ui";
 
@@ -66,15 +66,15 @@ export default function Hero({ t, stats, clientsTitle, lang }: { t: Dict["hero"]
             </p>
 
             <div className="fade-up mt-10 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "1050ms" }}>
-              <a
-                href={tel(phones.delivery[0])}
+              <Link
+                href={`/${lang}/comanda`}
                 className="group inline-flex items-center gap-3 rounded-full bg-azure py-2 pl-2 pr-6 text-[15px] font-medium text-white shadow-[0_14px_30px_-12px_rgba(10,143,214,.7)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#0780c1]"
               >
                 <span className="grid size-10 place-items-center rounded-full bg-white/15">
-                  <Phone className="size-4.5" />
+                  <Arrow className="size-4.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
                 {t.ctaPrimary}
-              </a>
+              </Link>
               <Link
                 href={`/${lang}/preturi`}
                 className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-4 text-[15px] font-medium transition-colors hover:border-ink hover:bg-ink hover:text-white"

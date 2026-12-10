@@ -165,6 +165,10 @@ async function ServiceDetails({ params }: Pick<PageProps<"/[lang]/servicii/[slug
 
           <aside className="lg:col-span-4 lg:col-start-9">
             <div className="reveal rounded-[26px] bg-ink-deep p-7 text-white lg:sticky lg:top-28">
+              <Link href={`/${lang}/comanda`} className="group mb-7 flex items-center justify-between rounded-2xl bg-azure px-5 py-4 text-[16px] font-medium transition-colors hover:bg-[#0780c1]">
+                {t.nav.order}
+                <Arrow className="size-4.5 transition-transform group-hover:translate-x-1" />
+              </Link>
               <p className="text-[13px] uppercase tracking-[0.16em] text-white/50">{c.orderByPhone}</p>
               <div className="mt-5 flex flex-col gap-2">
                 {phones.delivery.map((n) => (
